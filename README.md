@@ -103,3 +103,8 @@ The artifacts will be generated in `src-tauri/target/release/bundle/`.
 ClipChain is **local-first**.
 *   All clipboard data is stored locally on your machine (specifically in your OS's AppData directory).
 *   No data is ever sent to the cloud or external servers.
+
+## Additional Scripts (`package.json`)
+
+- `npm run preview` — Preview the Vite production build (`vite preview`)
+- `npm run tauri` — Run Tauri CLI commands
