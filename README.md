@@ -4,6 +4,9 @@ ClipChain is an intelligent, developer-focused clipboard manager built with **Ta
 
 Unlike traditional clipboard managers that just list history linearly, ClipChain monitors your activity and intelligently groups consecutive copies into a single context, making it perfect for developers copying multiple snippets of code or researchers gathering data from a single source.
 
+
+![chaincopy Architecture](docs/architecture.svg)
+
 ## 🚀 Key Features
 
 *   **🔗 Smart Chaining**: Automatically groups consecutive copies into "Chains".
