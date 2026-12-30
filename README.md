@@ -4,29 +4,16 @@ ClipChain is an intelligent, developer-focused clipboard manager built with **Ta
 
 Unlike traditional clipboard managers that just list history linearly, ClipChain monitors your activity and intelligently groups consecutive copies into a single context, making it perfect for developers copying multiple snippets of code or researchers gathering data from a single source.
 
-![clipchain Architecture](docs/architecture.svg)
-
-<details>
-<summary>Technical Architecture &amp; Audit Flowchart (Mermaid)</summary>
-
 ```mermaid
-flowchart TB
-    subgraph Entry["1. Entry & Interface (TypeScript/Rust)"]
-        UI["package.json, index.html"]
-    end
-    subgraph Core["2. Audited Code Modules"]
-        Logic["DatabaseManager"]
-    end
-    subgraph Data["3. State, Assets & Integrations"]
-        Store["React, SQLite"]
-        Audit["[AUDIT] No automated test suite detected"]
-    end
-    UI -->|"Invokes / Events"| Logic
-    Logic -->|"Reads / Writes"| Store
-    Logic -.->|"Audit Finding"| Audit
+flowchart LR
+    OS["System clipboard"] -->|"polled every 500 ms (arboard)"| Rust["Rust monitor<br/>src-tauri/src/lib.rs"]
+    Rust -->|"clipboard-update event"| App["React app<br/>App.tsx"]
+    App --> Store["Zustand store<br/>useStore.ts"]
+    Store --> Chain["ChainManager<br/>groups related copies"]
+    Store --> DB["DatabaseManager<br/>sql.js"]
+    DB -->|"desktop"| File[("SQLite file")]
+    DB -->|"browser fallback"| LS[("localStorage")]
 ```
-
-</details>
 
 ## 🚀 Key Features
 
